@@ -1,0 +1,2 @@
+# abapgit
+learning abap git
