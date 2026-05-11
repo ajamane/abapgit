@@ -1,0 +1,86 @@
+managed implementation in class ZBP_R_INVENTORY72 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_INVENTORY72 alias Inventory
+persistent table ZINVENTORY72
+extensible
+draft table ZINVENTORY_D72
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   UUID,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   UUID;
+
+validation validate_stock_quality on save {field StockQuantity;create; update; }
+determination SET_DEFAULT_STATUS on modify { create; }
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZINVENTORY72 corresponding extensible
+  {
+    UUID = UUID;
+    InventoryID = INVENTORY_ID;
+    ItemName = ITEM_NAME;
+    StockQuantity = STOCK_QUANTITY;
+    UnitOfMeasure = UNIT_OF_MEASURE;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+  association _Warehouse { create; with draft; }
+
+}
+
+define behavior for ZR_WAREHOUSE72 alias Warehouse
+persistent table ZWAREHOUSE72
+extensible
+draft table ZWAREHOUSE_D72
+etag dependent by _Inventory
+lock dependent by _Inventory
+authorization dependent by _Inventory
+{
+  field ( readonly )
+   UUID,
+   ParentUUID;
+
+  field ( numbering : managed )
+   UUID;
+
+  update;
+  delete;
+
+  mapping for ZWAREHOUSE72 corresponding extensible
+  {
+    UUID = UUID;
+    ParentUUID = PARENT_UUID;
+    WarehouseID = WAREHOUSE_ID;
+    Location = LOCATION;
+    Capacity = CAPACITY;
+    UnitOfMeasure = UNIT_OF_MEASURE;
+  }
+
+  association _Inventory { with draft; }
+
+}

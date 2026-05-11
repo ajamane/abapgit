@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_INVENTORY72'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_INVENTORY72'
+  }
+}
+define service ZUI_INVENTORY_O472 provider contracts odata_v4_ui {
+  expose ZC_INVENTORY72 as Inventory;
+  expose ZC_WAREHOUSE72 as Warehouse;
+}

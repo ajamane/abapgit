@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_WAREHOUSE72'
+@MappingRole: true
+define role ZC_WAREHOUSE72 {
+  grant select on ZC_WAREHOUSE72
+  where INHERITING CONDITIONS FROM ENTITY ZR_WAREHOUSE72 REPLACING { ROOT WITH _BaseEntity };
+}

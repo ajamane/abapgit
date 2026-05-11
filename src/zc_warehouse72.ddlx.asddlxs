@@ -1,0 +1,98 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'WarehouseID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'WarehouseID'
+annotate view ZC_WAREHOUSE72 with
+{
+  @EndUserText.label: 'UUID'
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'UUID'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'UUID'
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  UUID;
+  
+  @EndUserText.label: 'ParentUUID'
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 20 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'ParentUUID'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'ParentUUID'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  ParentUUID;
+  
+  @EndUserText.label: 'WarehouseID'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'WarehouseID'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'WarehouseID'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  WarehouseID;
+  
+  @EndUserText.label: 'Location'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Location'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'Location'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  Location;
+  
+  @EndUserText.label: 'Capacity'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'Capacity'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'Capacity'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  Capacity;
+  
+  @EndUserText.label: '_BaseEntity'
+  @UI.identification: [ {
+    position: 70 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  _BaseEntity;
+}
